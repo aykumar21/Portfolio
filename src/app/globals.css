@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --signal-cyan: #06b6d4;
+  --signal-amber: #f59e0b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-industrial-950 text-slate-200 antialiased;
+}
+
+::selection {
+  @apply bg-signal-cyan/30 text-white;
+}
+
+@layer utilities {
+  .blueprint-border {
+    @apply border border-signal-cyan/20 shadow-[inset_0_0_0_1px_rgba(6,182,212,0.05)];
+  }
+
+  .status-pulse {
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
