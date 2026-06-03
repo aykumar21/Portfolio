@@ -129,6 +129,42 @@ export const experience = [
       "Industry solutions across energy, defense, medical, and AI domains.",
     ],
   },
+  {
+    role: "Creative Team Lead",
+    org: "Social Reformation Cell, NIT Delhi",
+    period: "Jan 2023 – May 2024",
+    location: "Delhi, India",
+    type: "Program Leadership",
+    highlights: [
+      "Led UDAAN education program for underprivileged children; coordinated blood donation drive with Indian Red Cross.",
+    ],
+  },
+  {
+    role: "Executive Committee Member",
+    org: "Social Reformation Cell",
+    period: "Sep 2022 – May 2024",
+    location: "Delhi, India",
+    type: "Operations",
+    highlights: [
+      "Executive board — community programs improving quality of life and dignity in society.",
+    ],
+  },
+  {
+    role: "Web Designer",
+    org: "180 Degrees Consulting NIT Delhi",
+    period: "Aug 2022 – Dec 2022",
+    location: "Delhi, India",
+    type: "Design",
+    highlights: ["Consulting nonprofit web and design deliverables."],
+  },
+  {
+    role: "Student Volunteer",
+    org: "Startup Centre for Innovation & Entrepreneurship, NIT Delhi",
+    period: "Jan 2023 – May 2023",
+    location: "New Delhi, India",
+    type: "Innovation",
+    highlights: ["Supported entrepreneurship and innovation programs on campus."],
+  },
 ];
 
 export const projects = [

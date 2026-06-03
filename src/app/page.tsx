@@ -335,7 +335,7 @@ export default function Home() {
         <section id="contact" className="scroll-mt-24">
           <div className="blueprint-border rounded-2xl bg-gradient-to-br from-industrial-800 to-industrial-900 p-8 md:p-12 text-center">
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-signal-amber">
-              // initiate_contact
+              {`// initiate_contact`}
             </p>
             <h2 className="mt-4 text-3xl font-bold text-white">Let&apos;s Build Systems That Ship</h2>
             <p className="mx-auto mt-4 max-w-xl text-slate-400">
