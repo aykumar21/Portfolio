@@ -7,7 +7,7 @@
 - [Next.js 16](https://nextjs.org) (App Router, Turbopack)
 - [React 19](https://react.dev) with the React Compiler
 - [TypeScript 6](https://www.typescriptlang.org)
-- [Tailwind CSS 4](https://tailwindcss.com)
+- [Tailwind CSS 4](https://tailwindcss.com) 
 - CSS scroll-driven animations and the Canvas API
 - Hosted on [Vercel](https://vercel.com)
  
