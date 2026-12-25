@@ -2,15 +2,6 @@
 
 **Live site: [ayush-kumar-embedded.vercel.app](https://ayush-kumar-embedded.vercel.app)**
 
-## Features
-
-- Animated constellation background with a wireframe drone that flies between waypoints
-- Career timeline that fills in as you scroll
-- Hand-drawn SVG schematics for each focus area
-- Contact form with clear success and error messages
-- Responsive layout for phone, tablet and desktop
-- Respects the visitor's reduced-motion setting
-
 ## Tech stack
 
 - [Next.js 16](https://nextjs.org) (App Router, Turbopack)
