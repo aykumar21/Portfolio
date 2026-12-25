@@ -2,7 +2,7 @@
 
 **Live site: [ayush-kumar-embedded.vercel.app](https://ayush-kumar-embedded.vercel.app)**
 
-## Tech stack
+## Tech stack 
 
 - [Next.js 16](https://nextjs.org) (App Router, Turbopack)
 - [React 19](https://react.dev) with the React Compiler
