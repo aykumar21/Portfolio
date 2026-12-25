@@ -13,7 +13,7 @@
 
 ## Run locally
 
-Requires Node.js 20.9 or newer.
+Requires Node.js 20.9 or newer. 
 
 ```bash 
 git clone https://github.com/aykumar21/Portfolio.git
