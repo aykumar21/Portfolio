@@ -30,6 +30,11 @@ vercel --prod
 
 ## Stack
 
-- Next.js 15 (App Router)
-- TypeScript
-- Tailwind CSS
+- Next.js 16 (App Router, Turbopack) with React 19 and the React Compiler
+- TypeScript 6
+- Tailwind CSS 4 (CSS-first theme in `src/app/globals.css`)
+- CSS scroll-driven animations; ESLint 9 flat config
+
+TypeScript 7 and ESLint 10 are held back until `eslint-config-next`'s plugins support them.
+
+All site content lives in `src/data/portfolio.ts`.

@@ -1,40 +1,307 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-:root {
-  --signal-cyan: #06b6d4;
-  --signal-amber: #f59e0b;
+@theme {
+  --color-industrial-950: #06080d;
+  --color-industrial-900: #0a0e17;
+  --color-industrial-800: #111827;
+  --color-industrial-700: #1a2332;
+  --color-industrial-600: #243044;
+  --color-industrial-500: #334155;
+
+  --color-signal-amber: #f59e0b;
+  --color-signal-cyan: #06b6d4;
+  --color-signal-green: #10b981;
 }
 
-html {
-  scroll-behavior: smooth;
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-han: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
 }
 
-body {
-  @apply bg-industrial-950 text-slate-200 antialiased;
-}
-
-::selection {
-  @apply bg-signal-cyan/30 text-white;
-}
-
-@layer utilities {
-  .blueprint-border {
-    @apply border border-signal-cyan/20 shadow-[inset_0_0_0_1px_rgba(6,182,212,0.05)];
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
   }
 
+  body {
+    @apply bg-industrial-950 font-sans text-slate-200 antialiased;
+  }
+
+  ::selection {
+    @apply bg-signal-cyan/30 text-white;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal-cyan);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Fixed backdrop: blueprint grid under two soft signal glows */
+  .backdrop {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgb(6 182 212 / 0.14), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 50%, rgb(245 158 11 / 0.06), transparent),
+      linear-gradient(rgb(6 182 212 / 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(6 182 212 / 0.035) 1px, transparent 1px);
+    background-size: auto, auto, 56px 56px, 56px 56px;
+  }
+
+  /* Surface whose border and fill light up around the cursor (PointerGlow) */
+  .panel {
+    @apply relative rounded-xl border border-signal-cyan/15 bg-industrial-900/85 transition-colors duration-300;
+  }
+
+  .panel::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    border: 1px solid transparent;
+    background:
+      radial-gradient(420px circle at var(--mx, 50%) var(--my, 0px), rgb(6 182 212 / 0.07), transparent 70%) padding-box,
+      radial-gradient(320px circle at var(--mx, 50%) var(--my, 0px), rgb(6 182 212 / 0.75), transparent 70%) border-box;
+    mask:
+      linear-gradient(#000 0 0) padding-box,
+      linear-gradient(#000 0 0);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .panel:hover::before {
+    opacity: 1;
+  }
+
+  .section-label {
+    @apply shrink-0 rounded-full border border-signal-amber/30 bg-signal-amber/10 px-3 py-1 font-mono text-[11px] tracking-[0.16em] text-signal-amber uppercase;
+  }
+
+  .info-label {
+    @apply font-mono text-[11px] tracking-[0.12em] text-slate-400 uppercase;
+  }
+
+  .stat-pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-industrial-600 bg-industrial-900/80 px-3 py-1 font-mono text-[11px] tracking-wide text-slate-300 uppercase;
+  }
+
+  .chip {
+    @apply rounded-md border border-industrial-600 bg-industrial-800/70 px-2.5 py-1 font-mono text-xs text-slate-300 transition-colors hover:border-signal-cyan/50 hover:text-signal-cyan;
+  }
+
+  .text-link {
+    @apply inline-flex min-h-8 items-center gap-1.5 font-mono text-xs text-signal-cyan transition-colors hover:text-white;
+  }
+
+  .field {
+    @apply mt-2 w-full rounded-lg border border-industrial-500 bg-industrial-950/80 px-4 py-3 text-base text-white transition outline-none placeholder:text-slate-500 focus:border-signal-cyan focus:ring-2 focus:ring-signal-cyan/25 sm:text-sm;
+  }
+
+  .nav-link {
+    @apply relative flex h-16 items-center px-3.5 font-mono text-xs tracking-wide text-slate-400 transition-colors hover:text-white;
+  }
+
+  .nav-link::after {
+    content: "";
+    @apply absolute inset-x-3.5 bottom-4 h-0.5 origin-left scale-x-0 bg-signal-amber transition-transform duration-300;
+  }
+
+  .nav-link[aria-current] {
+    @apply text-white;
+  }
+
+  .nav-link[aria-current]::after {
+    @apply scale-x-100;
+  }
+
+  .btn-nav {
+    @apply inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-industrial-500 px-3.5 font-mono text-xs text-slate-300 transition-colors hover:border-signal-cyan/60 hover:text-signal-cyan;
+  }
+
+  .btn-nav-cta {
+    @apply border-signal-cyan bg-signal-cyan font-semibold text-industrial-950 hover:bg-cyan-400 hover:text-industrial-950;
+  }
+
+  /* Four corner brackets drawn with one element */
+  .corner-brackets {
+    --c: var(--color-signal-cyan);
+    background:
+      linear-gradient(var(--c) 0 0) 0 0 / 22px 2px,
+      linear-gradient(var(--c) 0 0) 0 0 / 2px 22px,
+      linear-gradient(var(--c) 0 0) 100% 0 / 22px 2px,
+      linear-gradient(var(--c) 0 0) 100% 0 / 2px 22px,
+      linear-gradient(var(--c) 0 0) 0 100% / 22px 2px,
+      linear-gradient(var(--c) 0 0) 0 100% / 2px 22px,
+      linear-gradient(var(--c) 0 0) 100% 100% / 22px 2px,
+      linear-gradient(var(--c) 0 0) 100% 100% / 2px 22px;
+    background-repeat: no-repeat;
+  }
+
+  .portrait-scan {
+    background: linear-gradient(transparent, rgb(6 182 212 / 0.16));
+    border-bottom: 1px solid rgb(6 182 212 / 0.5);
+    transform: translateY(-101%);
+  }
+
+  .scroll-progress {
+    display: none;
+  }
+}
+
+/* Motion. Everything below is additive: without support, or with reduced
+   motion, the page simply renders in its final state. */
+@media (prefers-reduced-motion: no-preference) {
   .status-pulse {
     animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  .portrait-scan {
+    animation: portrait-scan 7s ease-in-out infinite;
+  }
+
+  .hero-in > * {
+    animation: settle 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+
+  .schematic-spin {
+    animation: spin 1.4s linear infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .schematic-dash {
+    animation: dash 2.4s linear infinite;
+  }
+
+  .schematic-lock {
+    animation: lock 3.6s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .schematic-sweep {
+    animation: sweep 5s ease-in-out infinite alternate;
+  }
+
+  .schematic-cell {
+    animation: cell 3.5s ease-in-out infinite alternate;
+    transform-box: fill-box;
+    transform-origin: bottom;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation-name: rise;
+      animation-duration: auto;
+      animation-timing-function: ease-out;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 180px;
+    }
+
+    .scroll-progress {
+      display: block;
+      position: absolute;
+      inset-inline: 0;
+      bottom: -1px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--color-signal-cyan), var(--color-signal-amber));
+      transform-origin: left;
+      animation-name: grow-x;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+    }
+
+    /* Career rail fills to the middle of the viewport as you read */
+    .rail {
+      view-timeline-name: --rail;
+    }
+
+    .rail-fill {
+      transform-origin: top;
+      animation-name: grow-y;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --rail;
+      animation-range: cover 50vh cover calc(100% - 50vh);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 @keyframes pulse-dot {
-  0%,
-  100% {
-    opacity: 1;
-  }
   50% {
     opacity: 0.4;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* Hero entrance moves only, so the first paint is never blank */
+@keyframes settle {
+  from {
+    transform: translateY(18px);
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes portrait-scan {
+  60%,
+  100% {
+    transform: translateY(301%);
+  }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes lock {
+  50% {
+    transform: scale(1.14);
+    opacity: 0.55;
+  }
+}
+
+@keyframes sweep {
+  to {
+    transform: translateY(92px);
+  }
+}
+
+@keyframes cell {
+  to {
+    transform: scaleY(0.72);
   }
 }

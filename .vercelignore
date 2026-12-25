@@ -1,0 +1,12 @@
+# Upload only what the site needs; everything else in this folder stays local.
+/*
+!/public
+!/src
+!/eslint.config.mjs
+!/next-env.d.ts
+!/next.config.ts
+!/package.json
+!/package-lock.json
+!/postcss.config.mjs
+!/tsconfig.json
+!/vercel.json

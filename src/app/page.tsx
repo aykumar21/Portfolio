@@ -1,17 +1,13 @@
-import {
-  ArrowUpRight,
-  Battery,
-  Bot,
-  Cpu,
-  ExternalLink,
-  Github,
-  LineChart,
-  Linkedin,
-  Mail,
-  MapPin,
-  Radio,
-} from "lucide-react";
+import type { CSSProperties } from "react";
+import { ArrowUpRight, ExternalLink, FileDown, Mail, MapPin, MessageCircle } from "lucide-react";
+import { Github, Instagram, Linkedin } from "@/components/BrandIcons";
+import { ButtonLink } from "@/components/ButtonLink";
+import { ConstellationScene } from "@/components/ConstellationScene";
+import { ContactForm } from "@/components/ContactForm";
+import { FocusSchematic } from "@/components/FocusSchematic";
 import { Nav } from "@/components/Nav";
+import { PointerGlow } from "@/components/PointerGlow";
+import { Portrait } from "@/components/Portrait";
 import { SectionHeader } from "@/components/SectionHeader";
 import {
   awards,
@@ -26,347 +22,503 @@ import {
   techStack,
 } from "@/data/portfolio";
 
-const iconMap = {
-  drone: Radio,
-  cpu: Cpu,
-  battery: Battery,
-  chart: LineChart,
-} as const;
+const skillTags = profile.tagline.split(" · ");
+const external = { target: "_blank", rel: "noopener noreferrer" } as const;
+const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
-function StatusBar() {
+function Hero() {
   return (
-    <div className="flex flex-wrap gap-4 font-mono text-[10px] uppercase tracking-widest text-slate-500">
-      <span className="flex items-center gap-2">
-        <span className="h-2 w-2 rounded-full bg-signal-green status-pulse" />
-        Systems Online
-      </span>
-      <span>LOC: {profile.location}</span>
-      <span>EXP: {profile.experienceYears}</span>
-      <span>DOMAIN: Edge AI · UAV · EV</span>
-    </div>
+    <section id="top" className="pt-28 pb-24 md:pt-36 md:pb-32">
+      <div className="grid gap-14 md:grid-cols-[minmax(0,1fr)_260px] md:items-center md:gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16">
+        <div className="hero-in">
+          <div className="flex flex-wrap gap-2">
+            <span className="stat-pill">
+              <span className="status-pulse size-1.5 rounded-full bg-signal-green" />
+              Available
+            </span>
+            <span className="stat-pill">{profile.location}</span>
+            <span className="stat-pill text-signal-amber">{profile.statusKeywords}</span>
+            <span className="stat-pill text-signal-cyan">Embedded · Edge AI · UAV</span>
+          </div>
+
+          <p style={order(1)} className="mt-9 font-mono text-sm text-signal-cyan">
+            Embedded Software Engineer
+          </p>
+          <h1
+            style={order(2)}
+            className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-[clamp(2.9rem,7.5vw,5.25rem)] leading-[1.02] font-bold tracking-[-0.035em] text-white"
+          >
+            <span>{profile.name}</span>
+            <span
+              lang="zh-Hant"
+              className="font-han text-[0.5em] font-medium tracking-normal text-signal-amber"
+            >
+              {profile.chineseName}
+            </span>
+          </h1>
+          <p
+            style={order(3)}
+            className="mt-5 text-lg font-medium text-balance text-slate-200 md:text-xl"
+          >
+            {profile.title}
+          </p>
+          <p
+            style={order(4)}
+            className="mt-5 max-w-2xl text-base leading-relaxed text-pretty text-slate-400"
+          >
+            {profile.about}
+          </p>
+
+          <div style={order(5)} className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink href={profile.linkedin} icon={Linkedin} variant="primary" external>
+              LinkedIn
+            </ButtonLink>
+            <ButtonLink href={`mailto:${profile.email}`} icon={Mail}>
+              Email
+            </ButtonLink>
+            <ButtonLink href={profile.github} icon={Github} external>
+              GitHub
+            </ButtonLink>
+          </div>
+
+          <ul style={order(6)} className="mt-8 flex flex-wrap gap-2">
+            {skillTags.map((tag) => (
+              <li key={tag} className="chip">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="hero-in px-3">
+          <div style={order(3)}>
+            <Portrait />
+          </div>
+        </div>
+      </div>
+
+      <div className="panel reveal mt-20 grid divide-y divide-industrial-600/70 md:grid-cols-[1.3fr_1fr_1fr] md:divide-x md:divide-y-0">
+        <div className="p-6">
+          <p className="info-label text-signal-green">Current Role</p>
+          <p className="mt-3 text-lg font-semibold text-white">{profile.currentRole.title}</p>
+          <a href={profile.currentRole.labUrl} {...external} className="text-link text-sm">
+            {profile.currentRole.lab}
+            <ExternalLink size={12} aria-hidden />
+          </a>
+          <p className="mt-1 text-sm leading-relaxed text-slate-400">{profile.currentRole.org}</p>
+          <p className="mt-2 font-mono text-xs text-slate-400">
+            Dir. {profile.currentRole.director}
+          </p>
+        </div>
+        <div className="p-6">
+          <p className="info-label">Graduate Program</p>
+          <p className="mt-3 leading-relaxed text-slate-200">{profile.education.current}</p>
+        </div>
+        <div className="p-6">
+          <p className="info-label">Undergraduate</p>
+          <p className="mt-3 leading-relaxed text-slate-200">{profile.education.degree}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FocusAreas() {
+  return (
+    <section id="systems" className="pb-24 md:pb-32">
+      <SectionHeader
+        label="Core Domains"
+        title="Technical Focus Areas"
+        subtitle="Production embedded systems — field-deployable autonomy, edge compute, and industrial analytics."
+      />
+      <div className="grid gap-4 md:grid-cols-2">
+        {focusAreas.map((area) => (
+          <article
+            key={area.id}
+            className="panel reveal grid items-center gap-6 p-6 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+          >
+            <FocusSchematic name={area.icon} />
+            <div>
+              <h3 className="text-xl font-semibold text-balance text-white">{area.label}</h3>
+              <p className="mt-3 font-mono text-xs leading-relaxed text-signal-amber">
+                {area.detail}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Experience() {
+  return (
+    <section id="experience" className="pb-24 md:pb-32">
+      <SectionHeader
+        label="Career"
+        title="Professional Experience"
+        subtitle="Embedded systems, UAV research, energy engineering, and technical leadership across Taiwan and India."
+      />
+      <div className="rail relative">
+        <div
+          className="absolute inset-y-2 left-[5px] w-0.5 bg-industrial-600 md:left-[205px]"
+          aria-hidden
+        >
+          <div className="rail-fill size-full bg-linear-to-b from-signal-cyan to-signal-amber" />
+        </div>
+        <ol>
+          {experience.map((job, i) => (
+            <li
+              key={`${job.role}-${job.org}-${job.period}`}
+              className="relative pb-12 pl-9 last:pb-0 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-x-16 md:pl-0"
+            >
+              <span
+                aria-hidden
+                className={`absolute top-1.5 left-0 size-3 rotate-45 border-2 md:left-[200px] ${
+                  i === 0
+                    ? "border-signal-green bg-signal-green"
+                    : "border-signal-cyan bg-industrial-950"
+                }`}
+              />
+              <div className="reveal mb-3 md:mb-0 md:text-right">
+                <p
+                  className={`font-mono text-sm ${i === 0 ? "text-signal-green" : "text-slate-200"}`}
+                >
+                  {job.period}
+                </p>
+                <p className="mt-1.5 flex items-center gap-1.5 font-mono text-xs text-slate-400 md:justify-end">
+                  <MapPin size={12} className="shrink-0" aria-hidden />
+                  {job.location}
+                </p>
+              </div>
+              <div className="reveal">
+                <h3 className="text-xl font-semibold text-white">{job.role}</h3>
+                <p className="mt-1 text-signal-cyan">{job.org}</p>
+                <p className="mt-2 font-mono text-xs text-signal-amber">{job.type}</p>
+                <ul className="mt-4 max-w-2xl space-y-2">
+                  {job.highlights.map((h) => (
+                    <li key={h} className="leading-relaxed text-pretty text-slate-300">
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function Projects() {
+  return (
+    <section id="projects" className="pb-24 md:pb-32">
+      <SectionHeader
+        label="Portfolio"
+        title="Engineering Projects"
+        subtitle="Systems engineered for real-world constraints — latency, fault tolerance, and deployable outcomes."
+      />
+      <div className="grid gap-4 md:grid-cols-2">
+        {projects.map((p, i) => {
+          const featured = i === 0;
+          return (
+            <article
+              key={p.name}
+              className={`panel reveal flex flex-col p-6 ${
+                featured ? "border-signal-amber/30 md:col-span-2 md:p-10" : ""
+              }`}
+            >
+              <p className="font-mono text-xs text-slate-400">{p.period}</p>
+              <h3
+                className={`mt-3 font-semibold text-balance text-white ${
+                  featured ? "max-w-3xl text-2xl tracking-tight md:text-4xl" : "text-xl leading-snug"
+                }`}
+              >
+                {p.name}
+              </h3>
+              <p
+                className={`mt-4 flex-1 leading-relaxed text-pretty text-slate-400 ${
+                  featured ? "max-w-3xl md:text-lg" : "text-[15px]"
+                }`}
+              >
+                {p.description}
+              </p>
+              <ul className="mt-6 flex flex-wrap gap-1.5">
+                {p.stack.map((s) => (
+                  <li key={s} className="chip">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+              {(p.link || p.github) && (
+                <div className="mt-5 flex flex-wrap gap-5">
+                  {p.link && (
+                    <a href={p.link} {...external} className="text-link text-sm">
+                      Live demo <ExternalLink size={13} aria-hidden />
+                    </a>
+                  )}
+                  {p.github && (
+                    <a href={p.github} {...external} className="text-link text-sm text-slate-300">
+                      GitHub <Github size={13} />
+                    </a>
+                  )}
+                </div>
+              )}
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function Skills() {
+  return (
+    <section id="stack" className="pb-24 md:pb-32">
+      <SectionHeader
+        label="Toolchain"
+        title="Skills & Technologies"
+        subtitle="Full-stack embedded toolchain — from firmware and simulation to ML pipelines and analytics."
+      />
+      <dl className="panel divide-y divide-industrial-600/60 px-6">
+        {Object.entries(techStack).map(([category, items]) => (
+          <div
+            key={category}
+            className="reveal grid gap-3 py-5 md:grid-cols-[220px_minmax(0,1fr)] md:gap-8"
+          >
+            <dt className="pt-1 font-mono text-sm text-signal-amber">{category}</dt>
+            <dd>
+              <ul className="flex flex-wrap gap-1.5">
+                {items.map((item) => (
+                  <li key={item} className="chip">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+function Repositories() {
+  return (
+    <section id="github" className="pb-24 md:pb-32">
+      <SectionHeader
+        label="Open Source"
+        title="Engineering Repositories"
+        subtitle={`GitHub @${profile.github.split("/").pop()} — selected work.`}
+      />
+      <div className="grid gap-3 sm:grid-cols-2">
+        {githubRepos.map((repo) => (
+          <a
+            key={repo.name}
+            href={`${profile.github}/${repo.name}`}
+            {...external}
+            className="panel reveal group flex items-start justify-between gap-4 p-5"
+          >
+            <span className="min-w-0">
+              <span className="block font-mono text-sm break-words text-signal-cyan transition-colors group-hover:text-white">
+                {repo.name}
+              </span>
+              <span className="mt-1.5 block text-sm leading-relaxed text-slate-400">
+                {repo.desc}
+              </span>
+            </span>
+            <ArrowUpRight
+              size={18}
+              aria-hidden
+              className="shrink-0 text-slate-500 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-signal-amber"
+            />
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Credentials() {
+  return (
+    <section id="credentials" className="pb-24 md:pb-32">
+      <SectionHeader
+        label="Recognition"
+        title="Credentials & Achievements"
+        subtitle="Certifications, publications, awards, and language proficiency."
+      />
+
+      <h3 className="mb-4 text-lg font-semibold text-white">Publications</h3>
+      {publications.map((pub) => (
+        <a
+          key={pub.title}
+          href={pub.link}
+          {...external}
+          className="panel reveal group block p-6 md:p-8"
+        >
+          <span className="block max-w-3xl text-xl leading-snug font-medium text-balance text-white md:text-2xl">
+            {pub.title}
+          </span>
+          <span className="mt-3 block text-slate-400">{pub.note}</span>
+          <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-sm text-signal-cyan group-hover:text-white">
+            {pub.venue} <ExternalLink size={13} aria-hidden />
+          </span>
+        </a>
+      ))}
+
+      <div className="mt-14 grid gap-14 lg:grid-cols-2 lg:gap-12">
+        <div>
+          <h3 className="mb-2 text-lg font-semibold text-white">Certifications</h3>
+          <ul className="divide-y divide-industrial-600/60">
+            {certifications.map((c) => {
+              const details = (
+                <span className="min-w-0">
+                  <span className="block font-medium text-slate-200 transition-colors group-hover:text-signal-cyan">
+                    {c.name}
+                  </span>
+                  <span className="mt-1 block font-mono text-xs text-slate-400">
+                    {c.issuer} · {c.year}
+                  </span>
+                </span>
+              );
+              return (
+                <li key={c.name}>
+                  {c.link ? (
+                    <a
+                      href={c.link}
+                      {...external}
+                      aria-label={`View ${c.name} certificate`}
+                      className="group flex items-start justify-between gap-5 py-4"
+                    >
+                      {details}
+                      <span className="mt-1 inline-flex shrink-0 items-center gap-1 font-mono text-xs text-signal-cyan">
+                        View <ExternalLink size={12} aria-hidden />
+                      </span>
+                    </a>
+                  ) : (
+                    <div className="py-4">{details}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="mb-2 text-lg font-semibold text-white">Achievements & Awards</h3>
+          <ul className="divide-y divide-industrial-600/60">
+            {awards.map((a) => (
+              <li
+                key={`${a.event}-${a.year}`}
+                className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-3 py-4"
+              >
+                <span className="pt-0.5 font-mono text-sm text-signal-amber">{a.year}</span>
+                <span>
+                  <span className="block font-medium text-slate-200">{a.event}</span>
+                  <span className="mt-1 block text-sm text-slate-400">{a.title}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <h3 className="mt-14 mb-4 text-lg font-semibold text-white">Languages</h3>
+      <ul className="grid gap-3 sm:grid-cols-3">
+        {languages.map((l) => (
+          <li key={l.lang} className="panel p-5">
+            <span className="block font-medium text-white">{l.lang}</span>
+            <span className="mt-1 block text-sm text-slate-400">{l.level}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <section id="contact" className="pb-24 md:pb-32">
+      <div className="panel grid lg:grid-cols-2">
+        <div className="flex flex-col items-start border-b border-industrial-600/70 p-6 md:p-10 lg:border-r lg:border-b-0">
+          <span className="section-label">collaborate</span>
+          <h2 className="mt-6 text-4xl font-bold tracking-tight text-balance text-white md:text-5xl">
+            {profile.contactHeadline}
+          </h2>
+          <p className="mt-5 max-w-md text-lg leading-relaxed text-pretty text-slate-400">
+            {profile.contactSubline}
+          </p>
+          <div className="mt-auto flex flex-wrap gap-3 pt-9">
+            <ButtonLink href={profile.resume} icon={FileDown} variant="accent" external>
+              Resume
+            </ButtonLink>
+            <ButtonLink href={`mailto:${profile.email}`} icon={Mail}>
+              Email Me
+            </ButtonLink>
+            <ButtonLink
+              href={`https://wa.me/${profile.whatsapp.replace("+", "")}`}
+              icon={MessageCircle}
+              variant="whatsapp"
+              external
+            >
+              WhatsApp
+            </ButtonLink>
+            <ButtonLink href={profile.linkedin} icon={Linkedin} external>
+              LinkedIn
+            </ButtonLink>
+            <ButtonLink href={profile.github} icon={Github} external>
+              GitHub
+            </ButtonLink>
+            <ButtonLink href={profile.instagram} icon={Instagram} external>
+              Instagram
+            </ButtonLink>
+          </div>
+        </div>
+
+        <div id="message" className="p-6 md:p-10">
+          <span className="section-label">Message</span>
+          <h2 className="mt-6 text-2xl font-bold tracking-tight text-white md:text-3xl">
+            Send a Message
+          </h2>
+          <p className="mt-3 leading-relaxed text-pretty text-slate-400">
+            Recruiters and collaborators — share project details, role opportunities, or partnership
+            ideas.
+          </p>
+          <ContactForm />
+        </div>
+      </div>
+    </section>
   );
 }
 
 export default function Home() {
   return (
     <>
-      <div className="fixed inset-0 bg-grid bg-grid pointer-events-none opacity-60" />
+      <div className="backdrop pointer-events-none fixed inset-0" aria-hidden />
+      <ConstellationScene />
+      <PointerGlow />
       <Nav />
 
-      <main className="relative mx-auto max-w-6xl px-6 pb-24 pt-28">
-        {/* Hero */}
-        <section className="mb-24 min-h-[70vh] flex flex-col justify-center">
-          <StatusBar />
-          <h1 className="mt-8 text-5xl font-bold tracking-tight text-white md:text-7xl">
-            {profile.name}
-          </h1>
-          <p className="mt-4 font-mono text-lg text-signal-cyan md:text-xl">
-            {profile.title}
-          </p>
-          <p className="mt-4 max-w-3xl text-lg text-slate-400">{profile.tagline}</p>
-          <p className="mt-6 max-w-3xl leading-relaxed text-slate-300">{profile.about}</p>
-
-          <div className="mt-8 flex flex-wrap gap-4">
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded border border-signal-cyan/40 bg-signal-cyan/10 px-5 py-2.5 font-mono text-sm text-signal-cyan transition hover:bg-signal-cyan/20"
-            >
-              <Linkedin size={16} /> LinkedIn
-            </a>
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded border border-industrial-600 px-5 py-2.5 font-mono text-sm text-slate-300 transition hover:border-signal-amber/50 hover:text-signal-amber"
-            >
-              <Github size={16} /> GitHub
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded bg-signal-amber px-5 py-2.5 font-mono text-sm font-medium text-industrial-950 transition hover:bg-amber-400"
-            >
-              <Mail size={16} /> Contact
-            </a>
-          </div>
-
-          <div className="mt-12 grid gap-4 sm:grid-cols-2">
-            <div className="blueprint-border rounded-lg bg-industrial-900/80 p-4">
-              <p className="font-mono text-[10px] uppercase text-slate-500">Current Program</p>
-              <p className="mt-1 text-sm text-slate-200">{profile.education.current}</p>
-            </div>
-            <div className="blueprint-border rounded-lg bg-industrial-900/80 p-4">
-              <p className="font-mono text-[10px] uppercase text-slate-500">Undergraduate</p>
-              <p className="mt-1 text-sm text-slate-200">{profile.education.degree}</p>
-            </div>
-          </div>
-        </section>
-
-        {/* Focus / Systems */}
-        <section className="mb-24">
-          <SectionHeader
-            id="systems"
-            label="operational_domains"
-            title="Industrial Focus Areas"
-            subtitle="Production systems engineering—field-deployable autonomy, edge compute, and industrial analytics."
-          />
-          <div className="grid gap-6 md:grid-cols-2">
-            {focusAreas.map((area) => {
-              const Icon = iconMap[area.icon as keyof typeof iconMap] ?? Bot;
-              return (
-                <article
-                  key={area.id}
-                  className="group blueprint-border rounded-xl bg-industrial-900/60 p-6 transition hover:border-signal-cyan/40"
-                >
-                  <div className="mb-4 flex items-center gap-3">
-                    <div className="rounded border border-signal-cyan/30 bg-signal-cyan/10 p-2 text-signal-cyan">
-                      <Icon size={20} />
-                    </div>
-                    <h3 className="text-lg font-semibold text-white">{area.label}</h3>
-                  </div>
-                  <p className="font-mono text-xs text-signal-amber">{area.detail}</p>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Experience */}
-        <section className="mb-24">
-          <SectionHeader
-            id="experience"
-            label="deployment_history"
-            title="Professional Experience"
-            subtitle="Hands-on delivery across Taiwan UAV labs, NIT Delhi energy systems, and IEEE technical leadership."
-          />
-          <div className="space-y-6">
-            {experience.map((job, i) => (
-              <article
-                key={`${job.role}-${i}`}
-                className="blueprint-border relative rounded-xl bg-industrial-900/50 p-6 pl-8 md:p-8"
-              >
-                <div className="absolute left-0 top-0 h-full w-1 rounded-l-xl bg-gradient-to-b from-signal-cyan to-signal-amber" />
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-signal-amber">
-                      {job.type}
-                    </span>
-                    <h3 className="mt-1 text-xl font-semibold text-white">{job.role}</h3>
-                    <p className="text-signal-cyan">{job.org}</p>
-                  </div>
-                  <div className="text-right font-mono text-xs text-slate-500">
-                    <p>{job.period}</p>
-                    <p className="flex items-center justify-end gap-1 mt-1">
-                      <MapPin size={12} /> {job.location}
-                    </p>
-                  </div>
-                </div>
-                <ul className="mt-4 space-y-2">
-                  {job.highlights.map((h) => (
-                    <li key={h} className="flex gap-2 text-sm text-slate-300">
-                      <span className="text-signal-cyan shrink-0">▸</span>
-                      {h}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* Projects */}
-        <section className="mb-24">
-          <SectionHeader
-            id="projects"
-            label="build_log"
-            title="Engineering Projects"
-            subtitle="Systems built for real-world constraints—latency, fault tolerance, grid stability, and fleet analytics."
-          />
-          <div className="grid gap-5 md:grid-cols-2">
-            {projects.map((p) => (
-              <article
-                key={p.name}
-                className="blueprint-border flex flex-col rounded-xl bg-industrial-800/40 p-6"
-              >
-                <div className="flex justify-between gap-2">
-                  <h3 className="font-semibold text-white leading-snug">{p.name}</h3>
-                  <span className="shrink-0 font-mono text-[10px] text-slate-500">{p.period}</span>
-                </div>
-                <p className="mt-3 flex-1 text-sm text-slate-400">{p.description}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {p.stack.map((s) => (
-                    <span
-                      key={s}
-                      className="rounded border border-industrial-600 px-2 py-0.5 font-mono text-[10px] text-slate-400"
-                    >
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* Tech Stack */}
-        <section className="mb-24">
-          <SectionHeader
-            id="stack"
-            label="toolchain"
-            title="Technical Stack"
-            subtitle="Industrial toolchain for robotics, edge AI, EV simulation, and analytics."
-          />
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {Object.entries(techStack).map(([category, items]) => (
-              <div key={category} className="blueprint-border rounded-xl p-5">
-                <h3 className="font-mono text-xs uppercase tracking-widest text-signal-amber mb-4">
-                  {category}
-                </h3>
-                <ul className="flex flex-wrap gap-2">
-                  {items.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded bg-industrial-700/50 px-2.5 py-1 text-xs text-slate-300"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* GitHub */}
-        <section className="mb-24">
-          <SectionHeader
-            id="github"
-            label="repositories"
-            title="Open Engineering Work"
-            subtitle={`@${profile.github.split("/").pop()} — selected repositories.`}
-          />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {githubRepos.map((repo) => (
-              <a
-                key={repo.name}
-                href={`${profile.github}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="blueprint-border group rounded-lg p-4 transition hover:border-signal-cyan/50"
-              >
-                <p className="font-mono text-sm text-signal-cyan group-hover:text-white flex items-center gap-1">
-                  {repo.name}
-                  <ArrowUpRight size={14} className="opacity-0 group-hover:opacity-100 transition" />
-                </p>
-                <p className="mt-1 text-xs text-slate-500">{repo.desc}</p>
-              </a>
-            ))}
-          </div>
-        </section>
-
-        {/* Credentials */}
-        <section className="mb-24">
-          <SectionHeader
-            id="credentials"
-            label="compliance_and_certs"
-            title="Credentials & Recognition"
-          />
-          <div className="grid gap-8 lg:grid-cols-2">
-            <div>
-              <h3 className="font-mono text-xs uppercase text-slate-500 mb-4">Certifications</h3>
-              <ul className="space-y-3">
-                {certifications.map((c) => (
-                  <li
-                    key={c.name}
-                    className="flex justify-between gap-4 border-b border-industrial-700/50 pb-3 text-sm"
-                  >
-                    <span className="text-slate-200">{c.name}</span>
-                    <span className="shrink-0 font-mono text-xs text-slate-500">
-                      {c.issuer} · {c.year}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-mono text-xs uppercase text-slate-500 mb-4">Publications</h3>
-              {publications.map((pub) => (
-                <a
-                  key={pub.title}
-                  href={pub.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block blueprint-border rounded-lg p-4 mb-4 hover:border-signal-cyan/40"
-                >
-                  <p className="text-sm text-white leading-snug">{pub.title}</p>
-                  <p className="mt-2 text-xs text-slate-500">{pub.note}</p>
-                  <span className="mt-2 inline-flex items-center gap-1 font-mono text-xs text-signal-cyan">
-                    {pub.venue} <ExternalLink size={12} />
-                  </span>
-                </a>
-              ))}
-              <h3 className="font-mono text-xs uppercase text-slate-500 mb-4 mt-8">Awards</h3>
-              <ul className="space-y-2">
-                {awards.map((a) => (
-                  <li key={a.title} className="text-sm text-slate-300">
-                    <span className="text-signal-amber font-mono text-xs mr-2">{a.year}</span>
-                    {a.title}
-                  </li>
-                ))}
-              </ul>
-              <h3 className="font-mono text-xs uppercase text-slate-500 mb-4 mt-8">Languages</h3>
-              <ul className="flex flex-wrap gap-3">
-                {languages.map((l) => (
-                  <li
-                    key={l.lang}
-                    className="rounded border border-industrial-600 px-3 py-1 text-xs"
-                  >
-                    <span className="text-white">{l.lang}</span>
-                    <span className="text-slate-500 ml-2">— {l.level}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* Contact */}
-        <section id="contact" className="scroll-mt-24">
-          <div className="blueprint-border rounded-2xl bg-gradient-to-br from-industrial-800 to-industrial-900 p-8 md:p-12 text-center">
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-signal-amber">
-              {`// initiate_contact`}
-            </p>
-            <h2 className="mt-4 text-3xl font-bold text-white">Let&apos;s Build Systems That Ship</h2>
-            <p className="mx-auto mt-4 max-w-xl text-slate-400">
-              Open to roles and collaborations in edge AI, autonomous UAVs, robotics integration,
-              EV/BMS engineering, and industrial data platforms.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded bg-signal-cyan px-6 py-3 font-mono text-sm font-medium text-industrial-950 hover:bg-cyan-400"
-              >
-                <Linkedin size={18} /> Connect on LinkedIn
-              </a>
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded border border-slate-600 px-6 py-3 font-mono text-sm text-slate-200 hover:border-signal-amber hover:text-signal-amber"
-              >
-                <Github size={18} /> View GitHub
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <footer className="mt-16 border-t border-industrial-700/50 pt-8 text-center font-mono text-[10px] uppercase tracking-widest text-slate-600">
-          <p>© {new Date().getFullYear()} {profile.name} · Edge AI · Autonomous Systems · Industrial Analytics</p>
-        </footer>
+      <main className="relative mx-auto max-w-6xl px-5 sm:px-6">
+        <Hero />
+        <FocusAreas />
+        <Experience />
+        <Projects />
+        <Skills />
+        <Repositories />
+        <Credentials />
+        <Contact />
       </main>
+
+      <footer className="relative mx-auto max-w-6xl px-5 pb-10 sm:px-6">
+        <div className="flex flex-col gap-2 border-t border-industrial-600/60 pt-8 font-mono text-xs text-slate-400 sm:flex-row sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} {profile.name} · {profile.chineseName}
+          </p>
+          <p>Embedded Systems · Edge AI · Autonomous Robotics</p>
+        </div>
+      </footer>
     </>
   );
 }

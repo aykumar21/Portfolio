@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -13,9 +13,9 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ayush Kumar | Edge AI & Autonomous Systems",
+  title: "Ayush Kumar 艾佑司 | Embedded Software Engineer",
   description:
-    "Industrial portfolio — UAV systems, edge AI, ROS 2/PX4, EV powertrain, and data engineering. NIT Delhi · CCU Taiwan.",
+    "Embedded software engineer portfolio — edge AI, UAV/robotics, ROS 2/PX4, Jetson. Contact to collab. NIT Delhi · CCU Taiwan.",
   openGraph: {
     title: "Ayush Kumar — Edge AI & Autonomous Systems Engineer",
     description:
@@ -24,14 +24,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#06080d",
+  colorScheme: "dark",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrains.variable}`}>
-      <body className="font-sans min-h-screen">{children}</body>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${jetbrains.variable}`}
+    >
+      <body>{children}</body>
     </html>
   );
 }
