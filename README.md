@@ -43,7 +43,7 @@ src/data/portfolio.ts    Most of the site's content
 
 ## Deployment
 
-Every push to `master` is deployed to the live site automatically by Vercel.
+Every push to `master` is deployed to the live site automatically by Vercel. 
 
 ## Contact
 
