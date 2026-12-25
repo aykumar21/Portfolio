@@ -1,7 +1,5 @@
 # Ayush Kumar 艾佑司 | Portfolio
 
-Personal portfolio of an embedded software engineer working on edge AI, autonomous UAV systems (ROS 2 / PX4), EV powertrain and industrial analytics.
-
 **Live site: [ayush-kumar-embedded.vercel.app](https://ayush-kumar-embedded.vercel.app)**
 
 ## Features
