@@ -1,5 +1,3 @@
-# Ayush Kumar — Portfolio
-
 Industrial-oriented technical portfolio: Edge AI, autonomous UAV systems (ROS 2 / PX4), EV powertrain, and data engineering.
 
 ## Local development
