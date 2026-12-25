@@ -15,7 +15,7 @@
 
 Requires Node.js 20.9 or newer.
 
-```bash
+```bash 
 git clone https://github.com/aykumar21/Portfolio.git
 cd Portfolio
 npm install
