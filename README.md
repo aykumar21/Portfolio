@@ -10,7 +10,7 @@
 - [Tailwind CSS 4](https://tailwindcss.com)
 - CSS scroll-driven animations and the Canvas API
 - Hosted on [Vercel](https://vercel.com)
-
+ 
 ## Run locally
 
 Requires Node.js 20.9 or newer. 
